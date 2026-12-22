@@ -37,3 +37,24 @@ OUTPUT_DETAIL: detailed
 
 #  Linter Configuration
 MARKDOWN_MARKDOWNLINT_CONFIG_FILE: .markdownlint.json
+# Release headings can repeat across versions in these component changelogs.
+MARKDOWN_MARKDOWNLINT_ARGUMENTS:
+  - --ignore
+  - main-board/CHANGELOG.md
+  - --ignore
+  - wiring/CHANGELOG.md
+  - --ignore
+  - connector-board/CHANGELOG.md
+MARKDOWN_MARKDOWNLINT_PRE_COMMANDS:
+  - command: >-
+      markdownlint --config .markdownlint-changelog.json
+      main-board/CHANGELOG.md
+      wiring/CHANGELOG.md
+    cwd: workspace
+    continue_if_failed: false
+  - command: >-
+      if [ -f connector-board/CHANGELOG.md ]; then
+      markdownlint --config .markdownlint-changelog.json
+      connector-board/CHANGELOG.md; fi
+    cwd: workspace
+    continue_if_failed: false
