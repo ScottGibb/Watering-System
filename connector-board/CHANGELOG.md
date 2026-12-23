@@ -2,11 +2,9 @@
 
 ## 1.0.0 (2026-12-22)
 
-
 ### Features
 
 * split hardware into Main Board and Connector Board projects ([5588023](https://github.com/ScottGibb/Watering-System/commit/558802399d03fde9b02568542b4977b318ae4d35))
-
 
 ### Bug Fixes
 
